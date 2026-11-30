@@ -15,8 +15,9 @@ export default function Sale() {
           The Matonya Sale
         </h1>
         <p className="text-white/80 max-w-lg leading-relaxed">
-          Markdowns on select styles while sizes last. No code needed —
-          prices reflect savings. Delivery across Tanzania.
+          A limited markdown on select styles while stock lasts. No promo
+          code needed — the discount is already in the price. Delivered
+          anywhere in Tanzania.
         </p>
       </div>
       <CatalogGrid products={items} isLoading={isLoading} />
