@@ -27,11 +27,6 @@ export default function AdminCustomers() {
               <tr key={c.id} className="hover:bg-sand/50">
                 <Td>
                   <span className="font-medium">{c.full_name || '—'}</span>
-                  {c.role === 'admin' && (
-                    <span className="ml-2 text-[10px] font-semibold uppercase bg-ink text-white px-1.5 py-0.5">
-                      Admin
-                    </span>
-                  )}
                 </Td>
                 <Td>
                   <p>{c.email}</p>

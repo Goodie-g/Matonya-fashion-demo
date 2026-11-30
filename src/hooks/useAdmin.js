@@ -262,7 +262,7 @@ export function useAdminCustomers() {
     queryKey: ['admin-customers'],
     queryFn: async () => {
       const [profilesRes, ordersRes] = await Promise.all([
-        supabase.from('profiles').select('id, full_name, email, phone, role, created_at').order('created_at', { ascending: false }),
+        supabase.from('profiles').select('id, full_name, email, phone, created_at').neq('role', 'admin').order('created_at', { ascending: false }),
         supabase.from('orders').select('user_id, total').not('user_id', 'is', null),
       ])
       if (profilesRes.error) throw profilesRes.error

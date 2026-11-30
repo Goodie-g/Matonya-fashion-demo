@@ -64,7 +64,8 @@ inventory adjustment, products and expenses.
 - Dashboard: revenue, order counts, low-stock alerts, recent orders
 - Orders: status/payment updates
 - Inventory: per-variant stock levels and audited adjustments
-- Products: create/edit/delete with variants and images
+- Products: create/edit/delete with variants and images (uploaded from the
+  admin's device or pasted as URLs)
 - Expenses: simple business expense tracking
 
 **Backend**

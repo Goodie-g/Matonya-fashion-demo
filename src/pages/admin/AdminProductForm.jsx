@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useFieldArray, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -33,6 +33,33 @@ const productSchema = z.object({
 
 const TAG_OPTIONS = ['new', 'bestseller', 'sale']
 
+// Read an image from the visitor's device and embed it as a resized JPEG
+// data URL — small enough to store straight in product_images, so no
+// Supabase Storage (or any file host) is required.
+function fileToCompressedDataUrl(file, maxSide = 1000, quality = 0.72) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onerror = () => reject(new Error('could not read file'))
+    reader.onload = () => {
+      const img = new Image()
+      img.onerror = () => reject(new Error('could not decode image'))
+      img.onload = () => {
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height))
+        const canvas = document.createElement('canvas')
+        canvas.width = Math.max(1, Math.round(img.width * scale))
+        canvas.height = Math.max(1, Math.round(img.height * scale))
+        const ctx = canvas.getContext('2d')
+        ctx.fillStyle = '#ffffff' // flatten transparency — JPEG has none
+        ctx.fillRect(0, 0, canvas.width, canvas.height)
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+        resolve(canvas.toDataURL('image/jpeg', quality))
+      }
+      img.src = reader.result
+    }
+    reader.readAsDataURL(file)
+  })
+}
+
 function slugify(text) {
   return text.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
 }
@@ -60,6 +87,24 @@ export default function AdminProductForm() {
 
   const imagesField = useFieldArray({ control, name: 'images' })
   const variantsField = useFieldArray({ control, name: 'variants' })
+  const [imageError, setImageError] = useState('')
+
+  // Pick images from this device, shrink them, add them as data URLs.
+  const handleDeviceImages = (event) => {
+    const files = [...(event.target.files || [])]
+    event.target.value = '' // allow re-picking the same file later
+    const images = files.filter(f => f.type.startsWith('image/'))
+    if (!images.length) {
+      setImageError('Please choose image files (JPG, PNG, WebP…).')
+      return
+    }
+    setImageError('')
+    images.forEach(file => {
+      fileToCompressedDataUrl(file)
+        .then(dataUrl => imagesField.append({ url: dataUrl }))
+        .catch(() => setImageError(`Couldn't read ${file.name} — try a different image.`))
+    })
+  }
 
   // Populate the form when editing.
   useEffect(() => {
@@ -206,32 +251,52 @@ export default function AdminProductForm() {
 
         {/* Images */}
         <section className="border border-linen bg-white p-5 space-y-4">
-          <div className="flex justify-between items-center">
+          <div className="flex justify-between items-center flex-wrap gap-2">
             <h3 className="text-sm font-semibold uppercase tracking-wider">Images</h3>
-            <button
-              type="button"
-              onClick={() => imagesField.append({ url: '' })}
-              className="flex items-center gap-1 text-xs font-semibold text-smoke hover:text-ink"
-            >
-              <Plus size={14} /> Add image
-            </button>
-          </div>
-          <p className="text-xs text-smoke">
-            Paste image URLs (e.g. from your Supabase Storage bucket). First image is the cover.
-          </p>
-          {imagesField.fields.map((field, i) => (
-            <div key={field.id} className="flex gap-2">
-              <input className={inputClass} placeholder="https://…" {...register(`images.${i}.url`)} />
+            <div className="flex items-center gap-4">
+              <label className="flex items-center gap-1 text-xs font-semibold text-smoke hover:text-ink cursor-pointer">
+                <Plus size={14} /> Add from device
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  className="hidden"
+                  onChange={handleDeviceImages}
+                />
+              </label>
               <button
                 type="button"
-                onClick={() => imagesField.remove(i)}
-                className="px-2 text-smoke hover:text-sale"
-                aria-label="Remove image"
+                onClick={() => imagesField.append({ url: '' })}
+                className="flex items-center gap-1 text-xs font-semibold text-smoke hover:text-ink"
               >
-                <Trash2 size={16} />
+                <Plus size={14} /> Paste URL
               </button>
             </div>
-          ))}
+          </div>
+          <p className="text-xs text-smoke">
+            Files from this device are resized to ~1000px and embedded directly — no
+            Supabase Storage needed. Pasted URLs work too. First image is the cover.
+          </p>
+          {imageError && <p className="text-xs text-sale">{imageError}</p>}
+          {imagesField.fields.map((field, i) => {
+            const url = watch(`images.${i}.url`)
+            return (
+              <div key={field.id} className="flex gap-2 items-center">
+                <div className="w-14 h-14 shrink-0 border border-linen bg-sand overflow-hidden">
+                  {url && <img src={url} alt="" className="w-full h-full object-cover" />}
+                </div>
+                <input className={inputClass} placeholder="https://…" {...register(`images.${i}.url`)} />
+                <button
+                  type="button"
+                  onClick={() => imagesField.remove(i)}
+                  className="px-2 text-smoke hover:text-sale"
+                  aria-label="Remove image"
+                >
+                  <Trash2 size={16} />
+                </button>
+              </div>
+            )
+          })}
         </section>
 
         {/* Variants */}
