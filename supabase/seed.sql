@@ -706,7 +706,7 @@ begin
     120000, 145000, array['bestseller', 'sale'],
     array['Tan', 'Dark Brown'], array['40', '41', '42', '43', '44', '45'],
     array[
-      'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=800&q=80',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Chelsea_boot%2C_brown_suede.jpg/960px-Chelsea_boot%2C_brown_suede.jpg',
       'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=800&q=80'
     ],
     'Hand-finished suede Chelsea boots on a leather sole. Smart enough for the office, tough enough for Kariakoo.',
