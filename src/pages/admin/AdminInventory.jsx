@@ -4,6 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { History, PackagePlus, X } from 'lucide-react'
 import Spinner from '../../components/Spinner'
+import BackToTop from '../../components/admin/BackToTop'
 import { useAdjustInventory, useInventory, useInventoryMovements } from '../../hooks/useAdmin'
 import { INVENTORY_REASONS } from '../../lib/constants'
 import { formatDateTime } from '../../lib/format'
@@ -55,6 +56,7 @@ export default function AdminInventory() {
 
   return (
     <div>
+      <BackToTop />
       <h2 className="font-display text-2xl mb-2">Inventory</h2>
       <p className="text-sm text-smoke mb-6">
         Every stock change is recorded — sales deduct automatically at checkout.

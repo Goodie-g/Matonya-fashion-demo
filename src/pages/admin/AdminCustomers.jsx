@@ -1,4 +1,5 @@
 import Spinner from '../../components/Spinner'
+import BackToTop from '../../components/admin/BackToTop'
 import { useAdminCustomers } from '../../hooks/useAdmin'
 import { formatDate, formatPrice } from '../../lib/format'
 
@@ -9,6 +10,7 @@ export default function AdminCustomers() {
 
   return (
     <div>
+      <BackToTop />
       <h2 className="font-display text-2xl mb-6">Customers</h2>
 
       {/* Phone: cards */}

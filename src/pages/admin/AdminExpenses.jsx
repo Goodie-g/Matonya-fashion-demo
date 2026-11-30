@@ -5,6 +5,7 @@ import { Trash2 } from 'lucide-react'
 import Spinner from '../../components/Spinner'
 import StatCard from '../../components/admin/StatCard'
 import CurrencyInput from '../../components/admin/CurrencyInput'
+import BackToTop from '../../components/admin/BackToTop'
 import { useAddExpense, useDeleteExpense, useExpenses } from '../../hooks/useAdmin'
 import { EXPENSE_CATEGORIES } from '../../lib/constants'
 import { formatDate, formatPrice } from '../../lib/format'
@@ -43,6 +44,7 @@ export default function AdminExpenses() {
 
   return (
     <div>
+      <BackToTop />
       <div className="flex items-end justify-between mb-6 flex-wrap gap-4">
         <h2 className="font-display text-2xl">Expenses</h2>
         <div className="w-56">

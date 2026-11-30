@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Plus, Pencil } from 'lucide-react'
 import Spinner from '../../components/Spinner'
+import BackToTop from '../../components/admin/BackToTop'
 import { useAdminProducts } from '../../hooks/useAdmin'
 import { formatPrice } from '../../lib/format'
 
@@ -11,6 +12,7 @@ export default function AdminProducts() {
 
   return (
     <div>
+      <BackToTop />
       <div className="flex justify-between items-center mb-6 gap-4">
         <h2 className="font-display text-2xl">Products</h2>
         <Link

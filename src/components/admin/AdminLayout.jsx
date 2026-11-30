@@ -41,36 +41,39 @@ export default function AdminLayout() {
         ))}
       </nav>
 
-      <div className="grid lg:grid-cols-[220px_1fr] gap-6 lg:gap-10 items-start mt-4 lg:mt-0">
-        {/* Desktop: sidebar */}
-        <aside className="hidden lg:block lg:sticky lg:top-24">
-          <div className="flex items-center justify-between mb-6">
-            <h1 className="font-display text-xl">Admin</h1>
-            <Link
-              to="/"
-              className="text-xs text-smoke hover:text-ink flex items-center gap-1"
-              title="Back to storefront"
-            >
-              <Store size={14} /> Store
-            </Link>
-          </div>
-          <nav className="flex flex-col gap-1">
-            {navItems.map(item => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                className={({ isActive }) =>
-                  `flex items-center gap-2.5 px-3 py-2 text-sm rounded ${
-                    isActive ? 'bg-ink text-white font-semibold' : 'text-smoke hover:bg-sand'
-                  }`
-                }
+      <div className="grid lg:grid-cols-[220px_1fr] gap-6 lg:gap-10 mt-4 lg:mt-0">
+        {/* Desktop: sidebar — the sticky wrapper can travel the full column
+            height, so the nav stays put at any scroll depth */}
+        <aside className="hidden lg:block">
+          <div className="lg:sticky lg:top-24">
+            <div className="flex items-center justify-between mb-6">
+              <h1 className="font-display text-xl">Admin</h1>
+              <Link
+                to="/"
+                className="text-xs text-smoke hover:text-ink flex items-center gap-1"
+                title="Back to storefront"
               >
-                <item.icon size={16} strokeWidth={1.75} />
-                {item.label}
-              </NavLink>
-            ))}
-          </nav>
+                <Store size={14} /> Store
+              </Link>
+            </div>
+            <nav className="flex flex-col gap-1">
+              {navItems.map(item => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) =>
+                    `flex items-center gap-2.5 px-3 py-2 text-sm rounded ${
+                      isActive ? 'bg-ink text-white font-semibold' : 'text-smoke hover:bg-sand'
+                    }`
+                  }
+                >
+                  <item.icon size={16} strokeWidth={1.75} />
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
+          </div>
         </aside>
 
         <div className="min-w-0">
