@@ -5,6 +5,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Plus, Trash2 } from 'lucide-react'
 import Spinner from '../../components/Spinner'
+import CurrencyInput from '../../components/admin/CurrencyInput'
 import { useAdminProduct, useSaveProduct } from '../../hooks/useAdmin'
 import { useCategories } from '../../hooks/useProducts'
 
@@ -218,12 +219,12 @@ export default function AdminProductForm() {
             </div>
             <div>
               <label className={labelClass}>Base price (TZS)</label>
-              <input type="number" className={inputClass} {...register('basePrice')} />
+              <CurrencyInput control={control} name="basePrice" className={inputClass} />
               {errors.basePrice && <p className={errClass}>{errors.basePrice.message}</p>}
             </div>
             <div>
               <label className={labelClass}>Compare-at price (optional)</label>
-              <input type="number" className={inputClass} {...register('compareAtPrice')} />
+              <CurrencyInput control={control} name="compareAtPrice" className={inputClass} />
               {errors.compareAtPrice && <p className={errClass}>{errors.compareAtPrice.message}</p>}
             </div>
           </div>
@@ -330,7 +331,7 @@ export default function AdminProductForm() {
                 </div>
                 <div>
                   <label className={labelClass}>Price (opt.)</label>
-                  <input type="number" className={inputClass} {...register(`variants.${i}.price`)} />
+                  <CurrencyInput control={control} name={`variants.${i}.price`} className={inputClass} />
                 </div>
                 <div>
                   <label className={labelClass}>Stock</label>

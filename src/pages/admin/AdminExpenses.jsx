@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { Trash2 } from 'lucide-react'
 import Spinner from '../../components/Spinner'
 import StatCard from '../../components/admin/StatCard'
+import CurrencyInput from '../../components/admin/CurrencyInput'
 import { useAddExpense, useDeleteExpense, useExpenses } from '../../hooks/useAdmin'
 import { EXPENSE_CATEGORIES } from '../../lib/constants'
 import { formatDate, formatPrice } from '../../lib/format'
@@ -20,7 +21,7 @@ export default function AdminExpenses() {
   const addExpense = useAddExpense()
   const deleteExpense = useDeleteExpense()
 
-  const { register, handleSubmit, reset, formState: { errors } } = useForm({
+  const { register, handleSubmit, reset, control, formState: { errors } } = useForm({
     resolver: zodResolver(expenseSchema),
     defaultValues: {
       category: 'Supplier',
@@ -67,7 +68,7 @@ export default function AdminExpenses() {
         </div>
         <div>
           <label className={labelClass}>Amount (TZS)</label>
-          <input type="number" className={inputClass} {...register('amount')} />
+          <CurrencyInput control={control} name="amount" className={inputClass} />
           {errors.amount && <p className="text-xs text-sale mt-1">{errors.amount.message}</p>}
         </div>
         <div>
