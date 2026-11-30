@@ -52,7 +52,7 @@ export default function AdminExpenses() {
       {/* Add expense */}
       <form
         onSubmit={handleSubmit(onSubmit)}
-        className="border border-linen bg-white p-5 mb-8 grid sm:grid-cols-[140px_1fr_160px_150px_auto] gap-3 items-end"
+        className="border border-linen bg-white p-5 mb-8 grid grid-cols-1 sm:grid-cols-[140px_1fr_160px_150px_auto] gap-3 items-end"
       >
         <div>
           <label className={labelClass}>Category</label>
@@ -77,7 +77,7 @@ export default function AdminExpenses() {
         <button
           type="submit"
           disabled={addExpense.isPending}
-          className="px-6 py-2.5 bg-ink text-white text-xs font-semibold uppercase tracking-wider disabled:opacity-60"
+          className="w-full sm:w-auto px-6 py-2.5 bg-ink text-white text-xs font-semibold uppercase tracking-wider disabled:opacity-60"
         >
           {addExpense.isPending ? 'Adding…' : 'Add'}
         </button>
@@ -86,42 +86,70 @@ export default function AdminExpenses() {
       {isLoading ? (
         <Spinner />
       ) : (
-        <div className="border border-linen bg-white overflow-x-auto">
-          <table className="w-full text-sm min-w-[640px]">
-            <thead>
-              <tr className="border-b border-linen text-left">
-                <Th>Date</Th>
-                <Th>Category</Th>
-                <Th>Description</Th>
-                <Th>Amount</Th>
-                <Th></Th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-linen">
-              {(expenses || []).map(e => (
-                <tr key={e.id} className="hover:bg-sand/50">
-                  <Td className="text-smoke">{formatDate(e.incurred_on)}</Td>
-                  <Td>
-                    <span className="text-[10px] font-semibold uppercase tracking-wider bg-sand px-2 py-0.5">
-                      {e.category}
-                    </span>
-                  </Td>
-                  <Td>{e.description}</Td>
-                  <Td className="font-semibold">{formatPrice(e.amount)}</Td>
-                  <Td>
-                    <button
-                      onClick={() => deleteExpense.mutate(e.id)}
-                      className="text-smoke hover:text-sale"
-                      aria-label="Delete expense"
-                    >
-                      <Trash2 size={15} />
-                    </button>
-                  </Td>
+        <>
+          {/* Phone: cards */}
+          <div className="md:hidden border border-linen bg-white divide-y divide-linen">
+            {(expenses || []).map(e => (
+              <div key={e.id} className="px-4 py-3.5">
+                <div className="flex justify-between items-center gap-3">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider bg-sand px-2 py-0.5">
+                    {e.category}
+                  </span>
+                  <span className="text-sm font-semibold">{formatPrice(e.amount)}</span>
+                </div>
+                <p className="text-sm mt-1.5">{e.description}</p>
+                <div className="flex justify-between items-center mt-1.5">
+                  <span className="text-xs text-smoke">{formatDate(e.incurred_on)}</span>
+                  <button
+                    onClick={() => deleteExpense.mutate(e.id)}
+                    className="text-smoke hover:text-sale"
+                    aria-label="Delete expense"
+                  >
+                    <Trash2 size={15} />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Tablet/desktop: table */}
+          <div className="hidden md:block border border-linen bg-white overflow-x-auto">
+            <table className="w-full text-sm min-w-[640px]">
+              <thead>
+                <tr className="border-b border-linen text-left">
+                  <Th>Date</Th>
+                  <Th>Category</Th>
+                  <Th>Description</Th>
+                  <Th>Amount</Th>
+                  <Th></Th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-linen">
+                {(expenses || []).map(e => (
+                  <tr key={e.id} className="hover:bg-sand/50">
+                    <Td className="text-smoke">{formatDate(e.incurred_on)}</Td>
+                    <Td>
+                      <span className="text-[10px] font-semibold uppercase tracking-wider bg-sand px-2 py-0.5">
+                        {e.category}
+                      </span>
+                    </Td>
+                    <Td>{e.description}</Td>
+                    <Td className="font-semibold">{formatPrice(e.amount)}</Td>
+                    <Td>
+                      <button
+                        onClick={() => deleteExpense.mutate(e.id)}
+                        className="text-smoke hover:text-sale"
+                        aria-label="Delete expense"
+                      >
+                        <Trash2 size={15} />
+                      </button>
+                    </Td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
       )}
     </div>
   )

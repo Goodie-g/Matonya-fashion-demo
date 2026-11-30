@@ -315,7 +315,7 @@ export default function AdminProductForm() {
 
           <div className="space-y-3">
             {variantsField.fields.map((field, i) => (
-              <div key={field.id} className="grid grid-cols-2 sm:grid-cols-[1fr_1fr_1.4fr_1fr_1fr_1fr_auto] gap-2 items-end border border-linen p-3">
+              <div key={field.id} className="relative grid grid-cols-2 sm:grid-cols-[1fr_1fr_1.4fr_1fr_1fr_1fr_auto] gap-2 items-end border border-linen p-3">
                 <div>
                   <label className={labelClass}>Color</label>
                   <input className={inputClass} {...register(`variants.${i}.color`)} onBlur={() => suggestSku(i)} />
@@ -343,7 +343,7 @@ export default function AdminProductForm() {
                 <button
                   type="button"
                   onClick={() => variantsField.remove(i)}
-                  className="p-2 text-smoke hover:text-sale"
+                  className="absolute top-2.5 right-2.5 sm:static sm:self-end p-2 text-smoke hover:text-sale"
                   aria-label="Remove variant"
                 >
                   <Trash2 size={16} />
@@ -364,18 +364,18 @@ export default function AdminProductForm() {
           </p>
         )}
 
-        <div className="flex gap-3">
+        <div className="flex flex-col sm:flex-row gap-3">
           <button
             type="submit"
             disabled={isSubmitting || saveProduct.isPending}
-            className="px-8 py-3.5 bg-ink text-white text-sm font-semibold uppercase tracking-wider disabled:opacity-60"
+            className="w-full sm:w-auto px-8 py-3.5 bg-ink text-white text-sm font-semibold uppercase tracking-wider disabled:opacity-60"
           >
             {saveProduct.isPending ? 'Saving…' : isEdit ? 'Save Changes' : 'Create Product'}
           </button>
           <button
             type="button"
             onClick={() => navigate('/admin/products')}
-            className="px-8 py-3.5 border border-linen text-sm font-semibold uppercase tracking-wider"
+            className="w-full sm:w-auto px-8 py-3.5 border border-linen text-sm font-semibold uppercase tracking-wider"
           >
             Cancel
           </button>

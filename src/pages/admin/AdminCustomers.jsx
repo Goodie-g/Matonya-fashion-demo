@@ -11,7 +11,29 @@ export default function AdminCustomers() {
     <div>
       <h2 className="font-display text-2xl mb-6">Customers</h2>
 
-      <div className="border border-linen bg-white overflow-x-auto">
+      {/* Phone: cards */}
+      <div className="md:hidden border border-linen bg-white divide-y divide-linen">
+        {(customers || []).map(c => (
+          <div key={c.id} className="px-4 py-3.5">
+            <div className="flex justify-between items-center gap-3 mb-1">
+              <span className="text-sm font-medium">{c.full_name || '—'}</span>
+              <span className="text-xs text-smoke">{formatDate(c.created_at)}</span>
+            </div>
+            <p className="text-sm text-smoke">{c.email}</p>
+            {c.phone && <p className="text-xs text-smoke">{c.phone}</p>}
+            <div className="flex justify-between items-center mt-2 text-xs text-smoke">
+              <span>{c.orderCount} order{c.orderCount === 1 ? '' : 's'}</span>
+              <span className="text-sm font-semibold text-ink">{formatPrice(c.totalSpent)}</span>
+            </div>
+          </div>
+        ))}
+        {customers?.length === 0 && (
+          <p className="text-sm text-smoke py-6 text-center">No registered customers yet.</p>
+        )}
+      </div>
+
+      {/* Tablet/desktop: table */}
+      <div className="hidden md:block border border-linen bg-white overflow-x-auto">
         <table className="w-full text-sm min-w-[720px]">
           <thead>
             <tr className="border-b border-linen text-left">

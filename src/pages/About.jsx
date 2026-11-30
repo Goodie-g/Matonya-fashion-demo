@@ -78,7 +78,7 @@ export default function About() {
           <img
             src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80"
             alt={`${BRAND.name} workshop`}
-            className="w-full aspect-[21/9] object-cover"
+              className="w-full aspect-[16/9] md:aspect-[21/9] object-cover"
           />
         </div>
       </section>

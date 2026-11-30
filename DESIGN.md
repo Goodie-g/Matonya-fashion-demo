@@ -294,10 +294,23 @@ border-linen` with `font-display text-xl` title. Line items: 80×100 image,
 
 ### 3.8 Admin shell
 
-`mx-auto max-w-7xl px-6 py-10 grid lg:grid-cols-[220px_1fr] gap-10 items-start`.
-Sidebar heading `font-display text-xl`, nav items `px-3 py-2 text-sm rounded`,
-active `bg-ink text-white font-semibold`, idle `text-smoke hover:bg-sand`.
-Content headings `font-display text-2xl mb-6`.
+Two shells, breakpoint-switched:
+
+- **≥1024px (`lg`):** `mx-auto max-w-7xl px-6 py-10 grid lg:grid-cols-[220px_1fr]
+  gap-10 items-start`. Sticky sidebar (`lg:sticky lg:top-24`) with the `Admin`
+  wordmark, a `Store` link back to the storefront, and the vertical nav —
+  items `px-3 py-2 text-sm rounded`, active `bg-ink text-white font-semibold`,
+  idle `text-smoke hover:bg-sand`.
+- **<1024px:** the sidebar is hidden. Instead a sticky strip sits under the
+  navbar (`sticky top-[72px] z-30 bg-cream border-b border-linen`) with a
+  horizontally scrollable row of nav items (`px-4 py-2.5 rounded`) plus a
+  `Store` shortcut — full-width, always reachable while scrolling long lists.
+
+Content headings `font-display text-2xl mb-6`. On phones, list tables are
+replaced entirely: each admin page renders a `md:hidden` card list (status
+pill, name, contact, amounts, actions) alongside the `hidden md:block` table
+(`min-w-[720px]` inside `overflow-x-auto` for md–lg). KPIs are 2-up on phones
+(`grid-cols-2 xl:grid-cols-4`); StatCard padding tightens to `p-4 sm:p-5`.
 
 ### 3.9 Feedback & empty states
 

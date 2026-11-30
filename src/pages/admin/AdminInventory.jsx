@@ -14,12 +14,44 @@ const adjustSchema = z.object({
   note: z.string().optional(),
 })
 
+function stockPill(v) {
+  const low = v.stock_quantity <= v.low_stock_threshold
+  return (
+    <span className={`text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 ${
+      v.stock_quantity === 0
+        ? 'bg-red-100 text-red-800'
+        : low
+          ? 'bg-yellow-100 text-yellow-800'
+          : 'bg-green-100 text-green-800'
+    }`}>
+      {v.stock_quantity === 0 ? 'Out' : low ? 'Low' : 'OK'}
+    </span>
+  )
+}
+
 export default function AdminInventory() {
   const { data: variants, isLoading } = useInventory()
   const [adjusting, setAdjusting] = useState(null)   // variant being adjusted
   const [historyFor, setHistoryFor] = useState(null) // variant whose history is shown
 
   if (isLoading) return <Spinner />
+
+  const actions = v => (
+    <div className="flex gap-4">
+      <button
+        onClick={() => setAdjusting(v)}
+        className="inline-flex items-center gap-1 text-xs font-semibold text-smoke hover:text-ink"
+      >
+        <PackagePlus size={13} /> Adjust
+      </button>
+      <button
+        onClick={() => setHistoryFor(v)}
+        className="inline-flex items-center gap-1 text-xs font-semibold text-smoke hover:text-ink"
+      >
+        <History size={13} /> History
+      </button>
+    </div>
+  )
 
   return (
     <div>
@@ -28,7 +60,29 @@ export default function AdminInventory() {
         Every stock change is recorded — sales deduct automatically at checkout.
       </p>
 
-      <div className="border border-linen bg-white overflow-x-auto">
+      {/* Phone: cards */}
+      <div className="md:hidden border border-linen bg-white divide-y divide-linen">
+        {(variants || []).map(v => (
+          <div key={v.id} className="px-4 py-3.5">
+            <div className="flex justify-between items-center gap-3 mb-1">
+              <span className="font-mono text-xs text-smoke">{v.sku}</span>
+              {stockPill(v)}
+            </div>
+            <p className="text-sm font-medium">{v.products?.name}</p>
+            <p className="text-xs text-smoke mb-2">{v.color} / {v.size}</p>
+            <div className="flex justify-between items-center">
+              <span className="text-sm">
+                <span className={`font-semibold ${v.stock_quantity === 0 ? 'text-sale' : ''}`}>{v.stock_quantity}</span>
+                <span className="text-smoke"> in stock</span>
+              </span>
+              {actions(v)}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Tablet/desktop: table */}
+      <div className="hidden md:block border border-linen bg-white overflow-x-auto">
         <table className="w-full text-sm min-w-[760px]">
           <thead>
             <tr className="border-b border-linen text-left">
@@ -42,45 +96,17 @@ export default function AdminInventory() {
             </tr>
           </thead>
           <tbody className="divide-y divide-linen">
-            {(variants || []).map(v => {
-              const low = v.stock_quantity <= v.low_stock_threshold
-              return (
-                <tr key={v.id} className="hover:bg-sand/50">
-                  <Td><span className="font-mono text-xs">{v.sku}</span></Td>
-                  <Td>{v.products?.name}</Td>
-                  <Td>{v.color} / {v.size}</Td>
-                  <Td><span className="font-semibold">{v.stock_quantity}</span></Td>
-                  <Td className="text-smoke">{v.low_stock_threshold}</Td>
-                  <Td>
-                    <span className={`text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 ${
-                      v.stock_quantity === 0
-                        ? 'bg-red-100 text-red-800'
-                        : low
-                          ? 'bg-yellow-100 text-yellow-800'
-                          : 'bg-green-100 text-green-800'
-                    }`}>
-                      {v.stock_quantity === 0 ? 'Out' : low ? 'Low' : 'OK'}
-                    </span>
-                  </Td>
-                  <Td>
-                    <div className="flex gap-3">
-                      <button
-                        onClick={() => setAdjusting(v)}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-smoke hover:text-ink"
-                      >
-                        <PackagePlus size={13} /> Adjust
-                      </button>
-                      <button
-                        onClick={() => setHistoryFor(v)}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-smoke hover:text-ink"
-                      >
-                        <History size={13} /> History
-                      </button>
-                    </div>
-                  </Td>
-                </tr>
-              )
-            })}
+            {(variants || []).map(v => (
+              <tr key={v.id} className="hover:bg-sand/50">
+                <Td><span className="font-mono text-xs">{v.sku}</span></Td>
+                <Td>{v.products?.name}</Td>
+                <Td>{v.color} / {v.size}</Td>
+                <Td><span className="font-semibold">{v.stock_quantity}</span></Td>
+                <Td className="text-smoke">{v.low_stock_threshold}</Td>
+                <Td>{stockPill(v)}</Td>
+                <Td>{actions(v)}</Td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>

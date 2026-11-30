@@ -257,7 +257,7 @@ export default function ProductPage() {
       </div>
 
       {related.length > 0 && (
-        <section className="mt-24">
+        <section className="mt-16 md:mt-24">
           <h2 className="font-display text-2xl mb-8">You May Also Like</h2>
           <div className="grid gap-8 grid-cols-2 lg:grid-cols-4">
             {related.map(p => <ProductCard key={p.id} product={p} />)}

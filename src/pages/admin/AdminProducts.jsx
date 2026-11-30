@@ -11,7 +11,7 @@ export default function AdminProducts() {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex justify-between items-center mb-6 gap-4">
         <h2 className="font-display text-2xl">Products</h2>
         <Link
           to="/admin/products/new"
@@ -21,7 +21,42 @@ export default function AdminProducts() {
         </Link>
       </div>
 
-      <div className="border border-linen bg-white overflow-x-auto">
+      {/* Phone: cards */}
+      <div className="md:hidden border border-linen bg-white divide-y divide-linen">
+        {(products || []).map(p => (
+          <div key={p.id} className="px-4 py-3.5 flex gap-3">
+            {p.image && (
+              <img src={p.image} alt="" className="w-12 h-14 object-cover bg-sand shrink-0" />
+            )}
+            <div className="flex-1 min-w-0">
+              <div className="flex justify-between items-start gap-3">
+                <span className="text-sm font-medium">{p.name}</span>
+                <span className={`text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 shrink-0 ${
+                  p.is_active ? 'bg-green-100 text-green-800' : 'bg-gray-200 text-gray-600'
+                }`}>
+                  {p.is_active ? 'Active' : 'Hidden'}
+                </span>
+              </div>
+              <p className="text-xs text-smoke mt-0.5">{p.categories?.name || '—'}</p>
+              <div className="flex justify-between items-center mt-1.5">
+                <span className="text-sm font-semibold">{formatPrice(p.base_price)}</span>
+                <span className={`text-xs ${p.totalStock === 0 ? 'text-sale font-semibold' : 'text-smoke'}`}>
+                  {p.variantCount} variant{p.variantCount === 1 ? '' : 's'} · {p.totalStock} in stock
+                </span>
+              </div>
+              <Link
+                to={`/admin/products/${p.id}/edit`}
+                className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-smoke hover:text-ink"
+              >
+                <Pencil size={13} /> Edit
+              </Link>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Tablet/desktop: table */}
+      <div className="hidden md:block border border-linen bg-white overflow-x-auto">
         <table className="w-full text-sm min-w-[720px]">
           <thead>
             <tr className="border-b border-linen text-left">

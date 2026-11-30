@@ -22,7 +22,7 @@ export default function AdminDashboard() {
     <div>
       <h2 className="font-display text-2xl mb-6">Dashboard</h2>
 
-      <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-4">
+      <div className="grid grid-cols-2 xl:grid-cols-4 gap-4 mb-4">
         <StatCard label="Revenue" value={formatPrice(stats.revenue)} />
         <StatCard
           label="Orders"
@@ -40,7 +40,7 @@ export default function AdminDashboard() {
       <div className="grid lg:grid-cols-2 gap-6 mt-8">
         {/* Recent orders */}
         <section className="border border-linen bg-white">
-          <div className="flex justify-between items-center px-5 py-4 border-b border-linen">
+          <div className="flex justify-between items-center px-4 py-4 sm:px-5 border-b border-linen">
             <h3 className="text-sm font-semibold uppercase tracking-wider">Recent Orders</h3>
             <Link to="/admin/orders" className="text-xs text-smoke underline">View all</Link>
           </div>
@@ -52,13 +52,13 @@ export default function AdminDashboard() {
                 <Link
                   key={o.id}
                   to={`/admin/orders/${o.id}`}
-                  className="flex items-center justify-between px-5 py-3 hover:bg-sand"
+                  className="flex items-center justify-between px-4 py-3 sm:px-5 hover:bg-sand"
                 >
-                  <div>
-                    <p className="text-sm font-semibold">{o.customer_name}</p>
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold truncate">{o.customer_name}</p>
                     <p className="text-xs text-smoke">{o.order_number} · {formatDateTime(o.created_at)}</p>
                   </div>
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-3 shrink-0">
                     <span className={`text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 ${statusStyles[o.status] || 'bg-sand'}`}>
                       {o.status}
                     </span>
@@ -72,7 +72,7 @@ export default function AdminDashboard() {
 
         {/* Low stock alerts */}
         <section className="border border-linen bg-white">
-          <div className="flex justify-between items-center px-5 py-4 border-b border-linen">
+          <div className="flex justify-between items-center px-4 py-4 sm:px-5 border-b border-linen">
             <h3 className="text-sm font-semibold uppercase tracking-wider">Low Stock</h3>
             <Link to="/admin/inventory" className="text-xs text-smoke underline">Inventory</Link>
           </div>
@@ -81,12 +81,12 @@ export default function AdminDashboard() {
           ) : (
             <div className="divide-y divide-linen">
               {stats.lowStock.map(v => (
-                <div key={v.id} className="flex items-center justify-between px-5 py-3">
-                  <div>
-                    <p className="text-sm font-semibold">{v.products?.name}</p>
+                <div key={v.id} className="flex items-center justify-between gap-3 px-4 py-3 sm:px-5">
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold truncate">{v.products?.name}</p>
                     <p className="text-xs text-smoke">{v.color} / {v.size} · {v.sku}</p>
                   </div>
-                  <span className={`text-xs font-bold px-2 py-1 ${
+                  <span className={`text-xs font-bold px-2 py-1 shrink-0 ${
                     v.stock_quantity === 0 ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800'
                   }`}>
                     {v.stock_quantity === 0 ? 'Out of stock' : `${v.stock_quantity} left`}

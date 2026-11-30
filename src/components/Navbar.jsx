@@ -61,7 +61,7 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="flex gap-4 items-center">
+        <div className="flex gap-3 md:gap-4 items-center">
           <button onClick={() => setSearchOpen(!searchOpen)} className="p-1" aria-label="Search">
             <Search size={20} strokeWidth={1.5} />
           </button>

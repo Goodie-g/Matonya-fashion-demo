@@ -64,7 +64,7 @@ export default function AdminOrderDetail() {
           </h3>
           <div className="divide-y divide-linen">
             {order.order_items.map(item => (
-              <div key={item.id} className="flex justify-between items-center px-5 py-3">
+              <div key={item.id} className="flex justify-between items-center px-4 py-3 sm:px-5">
                 <div>
                   <p className="text-sm font-medium">{item.product_name}</p>
                   <p className="text-xs text-smoke">{item.variant_label} · {item.sku} × {item.quantity}</p>
@@ -73,7 +73,7 @@ export default function AdminOrderDetail() {
               </div>
             ))}
           </div>
-          <div className="border-t border-linen px-5 py-4 space-y-1.5 text-sm">
+          <div className="border-t border-linen px-4 py-4 sm:px-5 space-y-1.5 text-sm">
             <div className="flex justify-between text-smoke">
               <span>Subtotal</span><span>{formatPrice(order.subtotal)}</span>
             </div>

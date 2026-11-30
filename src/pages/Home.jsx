@@ -54,7 +54,7 @@ export default function Home() {
 
       {/* Trust badges — what Tanzanian shoppers actually care about */}
       <section className="bg-sand border-b border-linen">
-        <div className="mx-auto max-w-7xl px-6 grid sm:grid-cols-3">
+        <div className="mx-auto max-w-7xl px-6 grid sm:grid-cols-3 divide-y divide-linen sm:divide-y-0">
           {[
             { icon: Truck, text: `Free delivery over ${formatPrice(FREE_DELIVERY_THRESHOLD)}` },
             { icon: Banknote, text: 'Cash on Delivery available' },
