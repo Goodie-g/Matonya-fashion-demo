@@ -46,7 +46,13 @@ export function AuthProvider({ children }) {
       options: { data: { full_name: fullName, phone } },
     })
 
-  const signOut = () => supabase.auth.signOut()
+  const signOut = () => {
+    // Mark this as a deliberate sign-out so the route guards send the user to
+    // the home page. Automatic logouts (expired sessions) skip the flag and
+    // keep the return-to-previous-page behaviour after re-login.
+    sessionStorage.setItem('matonya:manual-signout', '1')
+    return supabase.auth.signOut()
+  }
 
   const value = {
     session,
