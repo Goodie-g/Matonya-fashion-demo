@@ -30,7 +30,7 @@ export default function SignUp() {
       setError(error.message)
       return
     }
-    navigate('/account', { replace: true })
+    navigate('/', { replace: true })
   }
 
   const inputClass = 'w-full border border-linen bg-white px-3.5 py-2.5 text-sm outline-none focus:border-ink'

@@ -16,7 +16,7 @@ export default function SignIn() {
   const navigate = useNavigate()
   const location = useLocation()
   const [error, setError] = useState('')
-  const from = location.state?.from || '/account'
+  const from = location.state?.from || '/'
 
   const { register, handleSubmit, setValue, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(schema),
