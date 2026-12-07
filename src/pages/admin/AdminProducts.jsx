@@ -28,7 +28,13 @@ export default function AdminProducts() {
         {(products || []).map(p => (
           <div key={p.id} className="px-4 py-3.5 flex gap-3">
             {p.image && (
-              <img src={p.image} alt="" className="w-12 h-14 object-cover bg-sand shrink-0" />
+              <img
+                src={p.image}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="w-12 h-14 object-cover bg-sand shrink-0"
+              />
             )}
             <div className="flex-1 min-w-0">
               <div className="flex justify-between items-start gap-3">
@@ -76,7 +82,7 @@ export default function AdminProducts() {
               <tr key={p.id} className="hover:bg-sand/50">
                 <Td>
                   <div className="flex items-center gap-3">
-                    {p.image && <img src={p.image} alt="" className="w-10 h-12 object-cover bg-sand" />}
+                    {p.image && <img src={p.image} alt="" loading="lazy" decoding="async" className="w-10 h-12 object-cover bg-sand" />}
                     <span className="font-medium">{p.name}</span>
                   </div>
                 </Td>

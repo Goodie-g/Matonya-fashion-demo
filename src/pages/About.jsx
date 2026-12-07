@@ -8,6 +8,7 @@ export default function About() {
           src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80&auto=format"
           alt="Tanzanian craftsmanship"
           className="absolute inset-0 w-full h-full object-cover"
+          decoding="async"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/60 to-black/20" />
         <div className="relative z-10 mx-auto max-w-7xl px-6 w-full">
@@ -79,6 +80,8 @@ export default function About() {
             src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80&auto=format"
             alt={`${BRAND.name} workshop`}
               className="w-full aspect-[16/9] md:aspect-[21/9] object-cover"
+              loading="lazy"
+              decoding="async"
           />
         </div>
       </section>

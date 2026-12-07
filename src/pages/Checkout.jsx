@@ -199,7 +199,13 @@ export default function Checkout() {
           <div className="space-y-4 mb-6">
             {items.map(item => (
               <div key={item.variantId} className="flex gap-3">
-                <img src={item.image} alt="" className="w-14 h-[70px] object-cover bg-cream" />
+                <img
+                  src={item.image}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  className="w-14 h-[70px] object-cover bg-cream"
+                />
                 <div className="flex-1">
                   <p className="text-[13px] font-medium leading-snug">{item.name}</p>
                   <p className="text-xs text-smoke">{item.color} / {item.size} × {item.quantity}</p>

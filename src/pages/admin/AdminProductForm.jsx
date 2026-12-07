@@ -290,7 +290,7 @@ export default function AdminProductForm() {
             return (
               <div key={field.id} className="flex gap-2 items-center">
                 <div className="w-14 h-14 shrink-0 border border-linen bg-sand overflow-hidden">
-                  {url && <img src={url} alt="" className="w-full h-full object-cover" />}
+                  {url && <img src={url} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />}
                 </div>
                 <input className={inputClass} placeholder="https://…" {...register(`images.${i}.url`)} />
                 <button

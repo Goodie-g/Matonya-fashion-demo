@@ -104,6 +104,8 @@ export default function ProductPage() {
           <img
             src={product.images[activeImage]}
             alt={product.name}
+            fetchpriority="high"
+            decoding="async"
             className="w-full aspect-[4/5] object-cover mb-3 bg-sand"
           />
           {product.images.length > 1 && (
@@ -116,7 +118,13 @@ export default function ProductPage() {
                     i === activeImage ? 'ring-2 ring-ink' : 'ring-1 ring-linen'
                   }`}
                 >
-                  <img src={img} alt="" className="w-full h-full object-cover" />
+                  <img
+                    src={img}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
                 </button>
               ))}
             </div>

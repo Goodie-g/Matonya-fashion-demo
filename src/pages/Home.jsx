@@ -18,6 +18,8 @@ export default function Home() {
         <img
           src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/A_kitenge_dress.jpg/1920px-A_kitenge_dress.jpg.webp"
           alt="Woman in a kitenge dress beside a dhow on the Tanzanian coast"
+          fetchpriority="high"
+          decoding="async"
           className="absolute inset-0 w-full h-full object-cover object-[50%_15%]"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/45 to-black/10" />
@@ -105,6 +107,8 @@ export default function Home() {
             <img
               src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80&auto=format"
               alt="Kitenge fabric"
+              loading="lazy"
+              decoding="async"
               className="w-full aspect-[4/3] object-cover"
             />
           </div>

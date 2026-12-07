@@ -35,6 +35,8 @@ export default function CartDrawer() {
                   <img
                     src={item.image}
                     alt={item.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-20 h-[100px] object-cover bg-sand"
                   />
                   <div className="flex-1">
