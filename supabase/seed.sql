@@ -402,8 +402,8 @@ begin
     28000, 38000, array['bestseller', 'sale'],
     array['White', 'Black', 'Olive'], array['S', 'M', 'L', 'XL', '2XL'],
     array[
-      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80',
-      'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=800&q=80'
+      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab&auto=format',
+      'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a&auto=format'
     ],
     'Heavyweight 220gsm combed cotton, pre-shrunk and cut for the Dar es Salaam heat. The everyday tee done properly.',
     array[
@@ -420,8 +420,8 @@ begin
     65000, null, array['new', 'bestseller'],
     array['Safari Red', 'Ocean Blue', 'Forest Green'], array['S', 'M', 'L', 'XL', '2XL'],
     array[
-      'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&q=80',
-      'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=800&q=80'
+      'https://images.unsplash.com/photo-1596755094514-f87e34085b2c&auto=format',
+      'https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf&auto=format'
     ],
     'Genuine kitenge fabric tailored into a sharp short-sleeve shirt. Bold Tanzanian prints with a modern, tailored cut.',
     array[
@@ -438,8 +438,8 @@ begin
     58000, null, array['new'],
     array['Sand', 'White', 'Olive'], array['S', 'M', 'L', 'XL', '2XL'],
     array[
-      'https://images.unsplash.com/photo-1603252109303-2751441dd157?w=800&q=80',
-      'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&q=80'
+      'https://images.unsplash.com/photo-1603252109303-2751441dd157&auto=format',
+      'https://images.unsplash.com/photo-1596755094514-f87e34085b2c&auto=format'
     ],
     'Breathable European linen in a relaxed safari silhouette. Built for coastal humidity and upcountry sun alike.',
     array[
@@ -456,8 +456,8 @@ begin
     45000, 55000, array['sale'],
     array['Khaki', 'Navy', 'Black'], array['30', '32', '34', '36', '38'],
     array[
-      'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=800&q=80',
-      'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800&q=80'
+      'https://images.unsplash.com/photo-1473966968600-fa801b869a1a&auto=format',
+      'https://images.unsplash.com/photo-1541099649105-f69ad21f3246&auto=format'
     ],
     'A clean slim chino in stretch twill. Office-ready in Dodoma, weekend-ready in Arusha.',
     array[
@@ -474,8 +474,8 @@ begin
     85000, null, array['bestseller'],
     array['Indigo', 'Black'], array['S', 'M', 'L', 'XL', '2XL'],
     array[
-      'https://images.unsplash.com/photo-1551537482-f2075a1d41f2?w=800&q=80',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Laughing_woman_in_jean_jacket_%28Unsplash%29.jpg/960px-Laughing_woman_in_jean_jacket_%28Unsplash%29.jpg'
+      'https://images.unsplash.com/photo-1551537482-f2075a1d41f2&auto=format',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Laughing_woman_in_jean_jacket_%28Unsplash%29.jpg/960px-Laughing_woman_in_jean_jacket_%28Unsplash%29.jpg.webp'
     ],
     'A 12oz rigid denim trucker that breaks in beautifully. The layer for cool Njombe evenings and early-morning daladala rides.',
     array[
@@ -492,8 +492,8 @@ begin
     60000, null, array['new'],
     array['Charcoal', 'Navy'], array['S', 'M', 'L', 'XL', '2XL'],
     array[
-      'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800&q=80',
-      'https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?w=800&q=80'
+      'https://images.unsplash.com/photo-1556821840-3a63f95609a7&auto=format',
+      'https://images.unsplash.com/photo-1578768079052-aa76e52ff62e&auto=format'
     ],
     'French terry hoodie in a mid-weight knit — warm enough for Kilimanjaro mornings, light enough for the coast.',
     array[
@@ -528,8 +528,8 @@ begin
     18000, 25000, array['sale'],
     array['Coral', 'Turquoise', 'Sunset'], array['One Size'],
     array[
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Kanga_leso_Kenya_01.jpg/960px-Kanga_leso_Kenya_01.jpg',
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/A_woman_carries_objects_on_the_beaches_of_Zanzibar.jpg/960px-A_woman_carries_objects_on_the_beaches_of_Zanzibar.jpg'
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Kanga_leso_Kenya_01.jpg/960px-Kanga_leso_Kenya_01.jpg.webp',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/A_woman_carries_objects_on_the_beaches_of_Zanzibar.jpg/960px-A_woman_carries_objects_on_the_beaches_of_Zanzibar.jpg.webp'
     ],
     'Classic Zanzibar kanga with a printed jina message. Beach wrap, head scarf, picnic cloth — the most versatile thing you own.',
     array[
@@ -546,7 +546,7 @@ begin
     42000, null, array['new', 'bestseller'],
     array['Tan', 'Dark Brown'], array['40', '41', '42', '43', '44', '45'],
     array[
-      'https://images.unsplash.com/photo-1603487742131-4160ec999306?w=800&q=80'
+      'https://images.unsplash.com/photo-1603487742131-4160ec999306&auto=format'
     ],
     'Hand-stitched full-grain leather sandals from a Mwanza workshop. Moulds to your foot within a week.',
     array[
@@ -563,8 +563,8 @@ begin
     52000, 68000, array['bestseller', 'sale'],
     array['White', 'Navy', 'Forest'], array['S', 'M', 'L', 'XL', '2XL'],
     array[
-      'https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?w=800&q=80',
-      'https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=800&q=80'
+      'https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99&auto=format',
+      'https://images.unsplash.com/photo-1598033129183-c4f50c736f10&auto=format'
     ],
     'A knitted polo that dresses up or down — sharp enough for the office, relaxed enough for a Saturday at Coco Beach.',
     array[
@@ -600,8 +600,8 @@ begin
     78000, 95000, array['bestseller'],
     array['Olive', 'Black'], array['One Size'],
     array[
-      'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80',
-      'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80'
+      'https://images.unsplash.com/photo-1553062407-98eeb64c6a62&auto=format',
+      'https://images.unsplash.com/photo-1548036328-c9fa89d128fa&auto=format'
     ],
     'A 40-litre waxed-canvas weekender with leather handles and a separate shoe pocket. Dar to Zanzibar in one bag.',
     array[
@@ -618,7 +618,7 @@ begin
     26000, null, array['new'],
     array['Tan', 'Dark Brown'], array['S', 'M', 'L'],
     array[
-      'https://images.unsplash.com/photo-1624222247344-550fb60583dc?w=800&q=80'
+      'https://images.unsplash.com/photo-1624222247344-550fb60583dc&auto=format'
     ],
     'A hand-woven full-grain leather belt, made to soften and darken with wear. Finished with a solid brass buckle.',
     array[
@@ -635,8 +635,8 @@ begin
     62000, 75000, array['new', 'sale'],
     array['Midnight', 'Sunset'], array['S', 'M', 'L', 'XL', '2XL'],
     array[
-      'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=800&q=80',
-      'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=800&q=80'
+      'https://images.unsplash.com/photo-1618354691373-d851c5c3a990&auto=format',
+      'https://images.unsplash.com/photo-1596755094514-f87e34085b2c&auto=format'
     ],
     'A modern dashiki cut from printed cotton. Statement enough for a wedding, easy enough for a Sunday.',
     array[
@@ -653,8 +653,8 @@ begin
     55000, null, array['new'],
     array['Sand', 'White'], array['30', '32', '34', '36', '38'],
     array[
-      'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=800&q=80',
-      'https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=800&q=80'
+      'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1&auto=format',
+      'https://images.unsplash.com/photo-1473966968600-fa801b869a1a&auto=format'
     ],
     'Relaxed wide-leg trousers in washed linen. The coolest thing you can wear to a Dar lunch in November.',
     array[
@@ -671,7 +671,7 @@ begin
     15000, null, array['bestseller'],
     array['Red', 'Blue'], array['One Size'],
     array[
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Bracelet_11-o.lau-F180.LA1029.jpg/960px-Bracelet_11-o.lau-F180.LA1029.jpg'
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Bracelet_11-o.lau-F180.LA1029.jpg/960px-Bracelet_11-o.lau-F180.LA1029.jpg.webp'
     ],
     'A hand-beaded glass cuff, made by Maasai artisans in small batches. Wide enough to be noticed, light enough to forget you have it on.',
     array[
@@ -688,8 +688,8 @@ begin
     48000, null, array['new'],
     array['White', 'Sand'], array['S', 'M', 'L', 'XL'],
     array[
-      'https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?w=800&q=80',
-      'https://images.unsplash.com/photo-1603252109303-2751441dd157?w=800&q=80'
+      'https://images.unsplash.com/photo-1620012253295-c15cc3e65df4&auto=format',
+      'https://images.unsplash.com/photo-1603252109303-2751441dd157&auto=format'
     ],
     'A breezy cotton kaftan with hand-finished embroidery. Throw it on after a swim or wear it out to dinner.',
     array[
@@ -706,8 +706,8 @@ begin
     120000, 145000, array['bestseller', 'sale'],
     array['Tan', 'Dark Brown'], array['40', '41', '42', '43', '44', '45'],
     array[
-      'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Chelsea_boot%2C_brown_suede.jpg/960px-Chelsea_boot%2C_brown_suede.jpg',
-      'https://images.unsplash.com/photo-1608256246200-53e635b5b65f?w=800&q=80'
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Chelsea_boot%2C_brown_suede.jpg/960px-Chelsea_boot%2C_brown_suede.jpg.webp',
+      'https://images.unsplash.com/photo-1608256246200-53e635b5b65f&auto=format'
     ],
     'Hand-finished suede Chelsea boots on a leather sole. Smart enough for the office, tough enough for Kariakoo.',
     array[
@@ -724,8 +724,8 @@ begin
     72000, 90000, array['sale'],
     array['Olive', 'Black'], array['S', 'M', 'L', 'XL', '2XL'],
     array[
-      'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&q=80',
-      'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800&q=80'
+      'https://images.unsplash.com/photo-1591047139829-d91aecb6caea&auto=format',
+      'https://images.unsplash.com/photo-1551028719-00167b16eac5&auto=format'
     ],
     'A packable rain shell for the long rains. Taped seams, a deep hood and enough pockets for the whole day.',
     array[
@@ -742,8 +742,8 @@ begin
     30000, null, array['new'],
     array['White', 'Black'], array['S', 'M', 'L', 'XL', '2XL'],
     array[
-      'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=800&q=80',
-      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800&q=80'
+      'https://images.unsplash.com/photo-1583743814966-8936f5b7be1a&auto=format',
+      'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab&auto=format'
     ],
     'A soft-handle cotton tee with a screen-printed Tanzania mark. Designed in Dar, printed in Dar.',
     array[
@@ -760,8 +760,8 @@ begin
     45000, null, array['new'],
     array['Natural', 'Black'], array['One Size'],
     array[
-      'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800&q=80',
-      'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=800&q=80'
+      'https://images.unsplash.com/photo-1548036328-c9fa89d128fa&auto=format',
+      'https://images.unsplash.com/photo-1553062407-98eeb64c6a62&auto=format'
     ],
     'A roomy hand-woven tote in natural fibre with leather handles. Market run, beach run, everything run.',
     array[

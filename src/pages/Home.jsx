@@ -16,7 +16,7 @@ export default function Home() {
       {/* Hero — marketing content like this moves to Sanity in the CMS phase */}
       <section className="relative h-[85vh] min-h-[600px] flex items-center overflow-hidden">
         <img
-          src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/A_kitenge_dress.jpg/1920px-A_kitenge_dress.jpg"
+          src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/A_kitenge_dress.jpg/1920px-A_kitenge_dress.jpg.webp"
           alt="Woman in a kitenge dress beside a dhow on the Tanzanian coast"
           className="absolute inset-0 w-full h-full object-cover object-[50%_15%]"
         />
@@ -103,7 +103,7 @@ export default function Home() {
         <div className="mx-auto max-w-7xl px-6 grid md:grid-cols-2 gap-16 items-center">
           <div>
             <img
-              src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80"
+              src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80&auto=format"
               alt="Kitenge fabric"
               className="w-full aspect-[4/3] object-cover"
             />

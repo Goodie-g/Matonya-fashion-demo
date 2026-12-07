@@ -53,7 +53,13 @@ function fileToCompressedDataUrl(file, maxSide = 1000, quality = 0.72) {
         ctx.fillStyle = '#ffffff' // flatten transparency — JPEG has none
         ctx.fillRect(0, 0, canvas.width, canvas.height)
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
-        resolve(canvas.toDataURL('image/jpeg', quality))
+        // WebP whenever the browser can encode it (~30% lighter than JPEG);
+        // older engines silently return PNG instead, so fall back to JPEG.
+        let dataUrl = canvas.toDataURL('image/webp', quality)
+        if (!dataUrl.startsWith('data:image/webp')) {
+          dataUrl = canvas.toDataURL('image/jpeg', quality)
+        }
+        resolve(dataUrl)
       }
       img.src = reader.result
     }

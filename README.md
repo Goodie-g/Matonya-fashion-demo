@@ -151,7 +151,10 @@ Supabase Storage bucket and store those URLs instead.
 ### Image credits
 
 The hero, Maasai shuka, kanga, kikoi, beaded cuff and denim jacket photos
-come from Wikimedia Commons and are used under their respective licences:
+come from Wikimedia Commons and are used under their respective licences.
+For speed, Unsplash URLs request `auto=format` (AVIF/WebP when the browser
+supports it) and the Commons thumbnails use their `.webp` variants — the
+credits and licences are unaffected.
 
 | Product | File | Author | Licence |
 | ------- | ---- | ------ | ------- |

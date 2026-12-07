@@ -5,7 +5,7 @@ export default function About() {
     <div>
       <section className="relative h-[50vh] min-h-[400px] flex items-center overflow-hidden">
         <img
-          src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80"
+          src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80&auto=format"
           alt="Tanzanian craftsmanship"
           className="absolute inset-0 w-full h-full object-cover"
         />
@@ -76,7 +76,7 @@ export default function About() {
       <section className="px-6 pb-20">
         <div className="mx-auto max-w-7xl">
           <img
-            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80"
+            src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80&auto=format"
             alt={`${BRAND.name} workshop`}
               className="w-full aspect-[16/9] md:aspect-[21/9] object-cover"
           />
