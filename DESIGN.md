@@ -140,6 +140,7 @@ skipped entirely for visitors with `prefers-reduced-motion: reduce`.
 | Hero (Home) | text staggers in with `animate-fade-up` + `animation-delay`; image has a slow `kenburns` drift |
 | Scroll reveals | `<Reveal>` component (IntersectionObserver) adds `.is-visible` → fade-up; supports a `delay` prop |
 | Navbar search / mobile menu | `animate-drop-in` |
+| Admin icon (navbar) | four dashboard tiles settle in staggered (`tile-in`) and drift apart on hover (`.admin-link`) |
 | PDP image switch | crossfade `animate-fade-in` via `key={activeImage}` |
 | Order confirmation | success icon `animate-pop`, copy staggers in |
 | Spinner | `animate-spin` |
