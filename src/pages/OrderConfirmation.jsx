@@ -21,16 +21,16 @@ export default function OrderConfirmation() {
 
   return (
     <div className="mx-auto max-w-lg px-6 py-24 text-center">
-      <CheckCircle2 size={48} strokeWidth={1.5} className="mx-auto mb-6 text-success" />
-      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-smoke mb-2">
+      <CheckCircle2 size={48} strokeWidth={1.5} className="mx-auto mb-6 text-success animate-pop" />
+      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-smoke mb-2 animate-fade-up" style={{ animationDelay: '120ms' }}>
         Order confirmed
       </p>
-      <h1 className="text-3xl mb-4">Asante, {state.customerName?.split(' ')[0]}!</h1>
-      <p className="text-sm text-smoke mb-2">
+      <h1 className="text-3xl mb-4 animate-fade-up" style={{ animationDelay: '220ms' }}>Asante, {state.customerName?.split(' ')[0]}!</h1>
+      <p className="text-sm text-smoke mb-2 animate-fade-up" style={{ animationDelay: '300ms' }}>
         Your order <span className="font-semibold text-ink">{state.orderNumber}</span> has
         been received.
       </p>
-      <p className="text-sm text-smoke mb-8">
+      <p className="text-sm text-smoke mb-8 animate-fade-up" style={{ animationDelay: '380ms' }}>
         Total: <span className="font-semibold text-ink">{formatPrice(state.total)}</span>
         {' '}· {method?.label}
       </p>

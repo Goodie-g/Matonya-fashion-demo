@@ -102,11 +102,12 @@ export default function ProductPage() {
         {/* Images */}
         <div>
           <img
+            key={activeImage}
             src={product.images[activeImage]}
             alt={product.name}
             fetchpriority="high"
             decoding="async"
-            className="w-full aspect-[4/5] object-cover mb-3 bg-sand"
+            className="w-full aspect-[4/5] object-cover mb-3 bg-sand animate-fade-in"
           />
           {product.images.length > 1 && (
             <div className="flex gap-2">
@@ -255,9 +256,15 @@ export default function ProductPage() {
                     className={`transition-transform ${openSection === section.id ? 'rotate-180' : ''}`}
                   />
                 </button>
-                {openSection === section.id && (
+              <div
+                className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                  openSection === section.id ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                }`}
+              >
+                <div className="overflow-hidden min-h-0">
                   <div className="pb-4">{section.content}</div>
-                )}
+                </div>
+              </div>
               </div>
             ))}
           </div>

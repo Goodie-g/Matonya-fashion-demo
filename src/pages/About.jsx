@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom'
 import { BRAND } from '../lib/constants'
+import Reveal from '../components/Reveal'
 
 export default function About() {
   return (
@@ -16,8 +18,9 @@ export default function About() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-6 py-20">
-        <div className="max-w-3xl mx-auto">
+      <Reveal>
+        <section className="mx-auto max-w-7xl px-6 py-20">
+          <div className="max-w-3xl mx-auto">
           <p className="text-lg leading-loose text-ink mb-8">
             {BRAND.name} is a family name — and this label is built the way family
             things are built: carefully, locally, and to last. We began in a small
@@ -73,6 +76,7 @@ export default function About() {
           </div>
         </div>
       </section>
+      </Reveal>
 
       <section className="px-6 pb-20">
         <div className="mx-auto max-w-7xl">

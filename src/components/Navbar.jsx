@@ -88,7 +88,7 @@ export default function Navbar() {
       </div>
 
       {searchOpen && (
-        <form onSubmit={submitSearch} className="border-t border-linen">
+        <form onSubmit={submitSearch} className="border-t border-linen animate-drop-in">
           <div className="mx-auto max-w-7xl px-6 py-3 flex gap-3">
             <input
               autoFocus
@@ -105,7 +105,7 @@ export default function Navbar() {
       )}
 
       {mobileOpen && (
-        <nav className="md:hidden px-6 pt-4 pb-6 flex flex-col gap-4 border-t border-linen">
+        <nav className="md:hidden px-6 pt-4 pb-6 flex flex-col gap-4 border-t border-linen animate-drop-in">
           {links.map(link => (
             <Link
               key={link.to}

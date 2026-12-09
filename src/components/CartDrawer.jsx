@@ -10,7 +10,7 @@ export default function CartDrawer() {
   return (
     <>
       {isOpen && (
-        <div onClick={closeCart} className="fixed inset-0 bg-black/30 z-[100]" />
+        <div onClick={closeCart} className="fixed inset-0 bg-black/30 z-[100] animate-fade-in" />
       )}
 
       <div

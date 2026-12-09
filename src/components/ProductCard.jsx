@@ -8,7 +8,7 @@ export default function ProductCard({ product }) {
   const soldOut = product.totalStock === 0
 
   return (
-    <Link to={`/product/${product.slug}`} className="block group">
+    <Link to={`/product/${product.slug}`} className="block group transition-transform duration-300 hover:-translate-y-1">
       <div className="relative overflow-hidden mb-4 bg-sand">
         {product.image ? (
           <img
