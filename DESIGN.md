@@ -127,15 +127,24 @@ leading-loose` lede.
 
 ### 2.5 Motion
 
-| Where | Classes |
+Motion is small and editorial; everything is defined once in `index.css` and
+skipped entirely for visitors with `prefers-reduced-motion: reduce`.
+
+| Where | Motion |
 | --- | --- |
 | Text/colour hovers | `transition-colors` |
-| Product image zoom | `transition-transform duration-500 group-hover:scale-[1.03]` |
-| Cart drawer | `transition-transform duration-300`, `translate-x-0` / `translate-x-full` |
-| Accordion chevron | `transition-transform` + `rotate-180` |
+| CTA arrow nudge | `group` + `group-hover:translate-x-1` on the ArrowRight icon |
+| Product card | image zoom (`duration-500 group-hover:scale-[1.03]`) + card lift `hover:-translate-y-1` |
+| Cart drawer | `transition-transform duration-300`, `translate-x-0` / `translate-x-full`; scrim fades in (`animate-fade-in`) |
+| Accordion chevron | `transition-transform` + `rotate-180`; content height animates via the `grid-rows-[0fr → 1fr]` transition |
+| Hero (Home) | text staggers in with `animate-fade-up` + `animation-delay`; image has a slow `kenburns` drift |
+| Scroll reveals | `<Reveal>` component (IntersectionObserver) adds `.is-visible` → fade-up; supports a `delay` prop |
+| Navbar search / mobile menu | `animate-drop-in` |
+| PDP image switch | crossfade `animate-fade-in` via `key={activeImage}` |
+| Order confirmation | success icon `animate-pop`, copy staggers in |
 | Spinner | `animate-spin` |
 
-No entrance animations, parallax or scroll effects.
+No entrance animations on the admin panel (stays professional), no parallax.
 
 ### 2.6 Iconography
 
