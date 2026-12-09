@@ -74,6 +74,13 @@ inventory adjustment, products and expenses.
 - Every stock change is written to `inventory_movements`
 - Row Level Security: customers only see their own orders; admins see all
 - Role-escalation guard prevents self-promotion to admin
+- **Sandboxed admin panel**: admin mutations (product edits, stock
+  adjustments, order statuses, expenses) are intercepted and written to the
+  visitor's browser only (`sessionStorage`) — the live demo data can't be
+  changed from the app, and everything resets when the tab closes. Reads
+  apply the overlay, so edits show up in the admin panel and the storefront
+  for the rest of the visit. Only customer order placement writes to the
+  shared database, by design.
 
 ---
 

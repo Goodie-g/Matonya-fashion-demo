@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { supabase } from '../lib/supabaseClient'
+import { applyToStorefrontCards, applyToStorefrontProduct } from '../lib/sandbox'
 
 const PRODUCT_CARD_SELECT = `
   id, name, slug, base_price, compare_at_price, tags, rating, review_count,
@@ -36,7 +37,8 @@ async function fetchProducts() {
     .eq('is_active', true)
     .order('created_at', { ascending: false })
   if (error) throw error
-  return (data || []).map(toCardProduct)
+  // Apply this browser's sandbox overlay (admin edits made during the visit).
+  return applyToStorefrontCards((data || []).map(toCardProduct))
 }
 
 export function useProducts() {
@@ -80,7 +82,7 @@ export function useProduct(slug) {
         ...v,
         price: Number(v.price ?? data.base_price),
       }))
-      return {
+      return applyToStorefrontProduct({
         ...data,
         base_price: Number(data.base_price),
         compare_at_price: data.compare_at_price != null ? Number(data.compare_at_price) : null,
@@ -88,7 +90,7 @@ export function useProduct(slug) {
         variants,
         colors: [...new Set(variants.map(v => v.color))],
         sizes: [...new Set(variants.map(v => v.size))],
-      }
+      })
     },
   })
 }

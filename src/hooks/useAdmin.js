@@ -1,5 +1,18 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { supabase } from '../lib/supabaseClient'
+import {
+  addExpenseRow,
+  applyToAdminProducts,
+  applyToAdminProduct,
+  applyToExpenses,
+  applyToInventory,
+  applyToOrders,
+  deleteExpenseRow,
+  getProductSnapshot,
+  saveProductSnapshot,
+  setOrderOverride,
+  setStockAbsolute,
+} from '../lib/sandbox'
 
 function useAdminInvalidator(keys) {
   const queryClient = useQueryClient()
@@ -29,10 +42,11 @@ export function useDashboardStats() {
         if (r.error) throw r.error
       }
 
-      const orders = ordersRes.data || []
+      const orders = applyToOrders(ordersRes.data || [])
       const valid = orders.filter(o => o.status !== 'cancelled')
       const revenue = valid.reduce((s, o) => s + Number(o.total), 0)
-      const expenses = (expensesRes.data || []).reduce((s, e) => s + Number(e.amount), 0)
+      const expenses = applyToExpenses(expensesRes.data || []).reduce((s, e) => s + Number(e.amount), 0)
+      const lowStock = applyToInventory(lowStockRes.data || [])
 
       return {
         revenue,
@@ -42,7 +56,7 @@ export function useDashboardStats() {
         avgOrderValue: valid.length ? revenue / valid.length : 0,
         customerCount: customersRes.count ?? 0,
         recentOrders: orders.slice(0, 6),
-        lowStock: (lowStockRes.data || []).filter(v => v.stock_quantity <= v.low_stock_threshold).slice(0, 8),
+        lowStock: lowStock.filter(v => v.stock_quantity <= v.low_stock_threshold).slice(0, 8),
       }
     },
   })
@@ -62,7 +76,7 @@ export function useAdminOrders(statusFilter) {
       if (statusFilter) q = q.eq('status', statusFilter)
       const { data, error } = await q
       if (error) throw error
-      return data || []
+      return applyToOrders(data || [])
     },
   })
 }
@@ -81,7 +95,7 @@ export function useAdminOrder(id) {
         .eq('id', id)
         .single()
       if (error) throw error
-      return data
+      return applyToOrders([data])[0]
     },
   })
 }
@@ -90,8 +104,8 @@ export function useUpdateOrder() {
   const invalidate = useAdminInvalidator(['admin-orders', 'admin-order', 'admin-stats'])
   return useMutation({
     mutationFn: async ({ id, ...fields }) => {
-      const { error } = await supabase.from('orders').update(fields).eq('id', id)
-      if (error) throw error
+      // Sandbox: order status changes stay in this browser.
+      setOrderOverride(id, fields)
     },
     onSuccess: invalidate,
   })
@@ -114,12 +128,14 @@ export function useAdminProducts() {
         `)
         .order('created_at', { ascending: false })
       if (error) throw error
-      return (data || []).map(p => ({
-        ...p,
-        image: [...(p.product_images || [])].sort((a, b) => a.position - b.position)[0]?.image_url || null,
-        variantCount: (p.product_variants || []).length,
-        totalStock: (p.product_variants || []).reduce((s, v) => s + v.stock_quantity, 0),
-      }))
+      return applyToAdminProducts(
+        (data || []).map(p => ({
+          ...p,
+          image: [...(p.product_images || [])].sort((a, b) => a.position - b.position)[0]?.image_url || null,
+          variantCount: (p.product_variants || []).length,
+          totalStock: (p.product_variants || []).reduce((s, v) => s + v.stock_quantity, 0),
+        }))
+      )
     },
   })
 }
@@ -129,6 +145,18 @@ export function useAdminProduct(id) {
     queryKey: ['admin-product', id],
     enabled: Boolean(id),
     queryFn: async () => {
+      // Sandbox products (created in this browser) never exist in the DB —
+      // serve them straight from the overlay.
+      const snap = getProductSnapshot(id)
+      if (snap && Number(id) < 0) {
+        return applyToAdminProduct({
+          id: Number(id),
+          ...snap.product,
+          product_images: [],
+          product_variants: [],
+        })
+      }
+
       const { data, error } = await supabase
         .from('products')
         .select(`
@@ -139,65 +167,27 @@ export function useAdminProduct(id) {
         .eq('id', id)
         .single()
       if (error) throw error
-      return {
+      return applyToAdminProduct({
         ...data,
         product_images: [...(data.product_images || [])].sort((a, b) => a.position - b.position),
-      }
+      })
     },
   })
 }
 
-// Create or update a product together with its images and variants.
-// Variants are upserted on (product_id, color, size) so sales history
-// (order_items / inventory_movements) is never destroyed by an edit.
+// Create or update a product — but in the sandbox, not the database.
+// "Variants are upserted" becomes "snapshotted": the form payload is stored
+// whole, so sales history and the shared demo data are never touched.
 export function useSaveProduct() {
   const invalidate = useAdminInvalidator(['admin-products', 'admin-product', 'products', 'product', 'admin-stats'])
   return useMutation({
     mutationFn: async ({ id, product, images, variants }) => {
-      let productId = id
-
-      if (productId) {
-        const { error } = await supabase.from('products').update(product).eq('id', productId)
-        if (error) throw error
-      } else {
-        const { data, error } = await supabase.from('products').insert(product).select('id').single()
-        if (error) throw error
-        productId = data.id
-      }
-
-      // Images: safe to replace wholesale (nothing references them).
-      const { error: delImgErr } = await supabase.from('product_images').delete().eq('product_id', productId)
-      if (delImgErr) throw delImgErr
-      if (images.length) {
-        const { error } = await supabase
-          .from('product_images')
-          .insert(images.map((url, i) => ({ product_id: productId, image_url: url, position: i })))
-        if (error) throw error
-      }
-
-      // Variants: upsert, then delete rows the form no longer contains.
-      const { error: varErr } = await supabase
-        .from('product_variants')
-        .upsert(
-          variants.map(v => ({ ...v, product_id: productId })),
-          { onConflict: 'product_id,color,size' }
-        )
-      if (varErr) throw varErr
-
-      const keepKeys = variants.map(v => `${v.color}::${v.size}`)
-      const { data: existing, error: fetchErr } = await supabase
-        .from('product_variants')
-        .select('id, color, size')
-        .eq('product_id', productId)
-      if (fetchErr) throw fetchErr
-      const toDelete = (existing || [])
-        .filter(v => !keepKeys.includes(`${v.color}::${v.size}`))
-        .map(v => v.id)
-      if (toDelete.length) {
-        const { error } = await supabase.from('product_variants').delete().in('id', toDelete)
-        if (error) throw error
-      }
-
+      const productId = id || -Date.now()
+      saveProductSnapshot(productId, {
+        product: { ...product, id: productId },
+        images,
+        variants,
+      })
       return productId
     },
     onSuccess: invalidate,
@@ -216,7 +206,7 @@ export function useInventory() {
         .select('id, sku, color, size, stock_quantity, low_stock_threshold, products ( name, slug )')
         .order('stock_quantity', { ascending: true })
       if (error) throw error
-      return data || []
+      return applyToInventory(data || [])
     },
   })
 }
@@ -239,16 +229,17 @@ export function useInventoryMovements(variantId) {
 }
 
 export function useAdjustInventory() {
-  const invalidate = useAdminInvalidator(['admin-inventory', 'admin-movements', 'admin-stats', 'products', 'product'])
+  const queryClient = useQueryClient()
+  const invalidate = useAdminInvalidator(['admin-inventory', 'admin-stats', 'products', 'product'])
   return useMutation({
-    mutationFn: async ({ variantId, change, reason, note }) => {
-      const { error } = await supabase.rpc('adjust_inventory', {
-        p_variant_id: variantId,
-        p_change: change,
-        p_reason: reason,
-        p_note: note || '',
-      })
-      if (error) throw error
+    mutationFn: async ({ variantId, change, note }) => {
+      // Sandbox: work from the stock the admin currently sees (base + any
+      // prior sandbox adjustments) and record the new absolute value.
+      const cached = queryClient.getQueryData(['admin-inventory']) || []
+      const variant = cached.find(v => v.id === variantId)
+      const current = variant ? variant.stock_quantity : 0
+      setStockAbsolute(variantId, Math.max(0, current + change))
+      return { note }
     },
     onSuccess: invalidate,
   })
@@ -295,7 +286,11 @@ export function useExpenses() {
         .select('*')
         .order('incurred_on', { ascending: false })
       if (error) throw error
-      return data || []
+      // Sandbox additions carry today's date by construction; keep the list
+      // ordered most-recent-first.
+      return applyToExpenses(data || []).sort((a, b) =>
+        String(b.incurred_on).localeCompare(String(a.incurred_on))
+      )
     },
   })
 }
@@ -304,8 +299,8 @@ export function useAddExpense() {
   const invalidate = useAdminInvalidator(['admin-expenses', 'admin-stats'])
   return useMutation({
     mutationFn: async (expense) => {
-      const { error } = await supabase.from('expenses').insert(expense)
-      if (error) throw error
+      // Sandbox: recorded in this browser only.
+      addExpenseRow({ ...expense, id: `tmp-${Date.now()}` })
     },
     onSuccess: invalidate,
   })
@@ -315,8 +310,8 @@ export function useDeleteExpense() {
   const invalidate = useAdminInvalidator(['admin-expenses', 'admin-stats'])
   return useMutation({
     mutationFn: async (id) => {
-      const { error } = await supabase.from('expenses').delete().eq('id', id)
-      if (error) throw error
+      // Sandbox: tombstoned in this browser only.
+      deleteExpenseRow(id)
     },
     onSuccess: invalidate,
   })

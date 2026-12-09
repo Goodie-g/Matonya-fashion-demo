@@ -41,6 +41,11 @@ export default function AdminLayout() {
         ))}
       </nav>
 
+      <p className="lg:hidden text-[11px] text-smoke -mx-6 px-6 mb-3">
+        Sandbox demo — changes stay in this browser only and reset when you
+        close the tab.
+      </p>
+
       <div className="grid lg:grid-cols-[220px_1fr] gap-6 lg:gap-10 mt-4 lg:mt-0">
         {/* Desktop: sidebar — the sticky wrapper can travel the full column
             height, so the nav stays put at any scroll depth */}
@@ -73,6 +78,10 @@ export default function AdminLayout() {
                 </NavLink>
               ))}
             </nav>
+            <p className="text-[11px] text-smoke leading-relaxed mt-6 px-1">
+              Sandbox demo — everything you change here stays in this browser
+              only and resets when you close the tab.
+            </p>
           </div>
         </aside>
 
