@@ -1,9 +1,8 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { ShoppingBag, Menu, X, Search, User } from 'lucide-react'
+import { ShoppingBag, Menu, X, Search, User, LayoutDashboard } from 'lucide-react'
 import { useState } from 'react'
 import { useCart } from '../context/CartContext'
 import { useAuth } from '../context/AuthContext'
-import AdminIcon from './AdminIcon'
 import { BRAND } from '../lib/constants'
 
 export default function Navbar() {
@@ -68,8 +67,8 @@ export default function Navbar() {
           </button>
 
           {isAdmin && (
-            <Link to="/admin" className="p-1 admin-link" aria-label="Admin dashboard" title="Admin">
-              <AdminIcon size={20} strokeWidth={1.5} />
+            <Link to="/admin" className="p-1" aria-label="Admin dashboard" title="Admin">
+              <LayoutDashboard size={20} strokeWidth={1.5} />
             </Link>
           )}
 
