@@ -1,6 +1,6 @@
 // Custom rendition of Lucide's layout-dashboard icon (ISC licence) so the
-// four dashboard tiles can be animated individually — see .admin-tile in
-// index.css.
+// four dashboard tiles can be animated individually — they stay in the grid
+// and each does a small rotation; see .admin-tile in index.css.
 export default function AdminIcon({ size = 20, strokeWidth = 1.5, className = '' }) {
   return (
     <svg

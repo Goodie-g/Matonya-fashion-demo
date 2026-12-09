@@ -56,17 +56,18 @@ h1, h2, h3 {
 .animate-pop { animation: pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
 .animate-kenburns { animation: kenburns 26s ease-in-out infinite alternate; }
 
-/* Admin icon — the four dashboard tiles settle in on mount and drift
-   apart when the link is hovered. */
+/* Admin icon — the four dashboard tiles stay in their grid but each does a
+   small rotation: they settle in with a twist on mount and tilt in place
+   when the link is hovered. */
 .admin-tile {
   transform-box: fill-box;
   transform-origin: center;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
-a.admin-link:hover .admin-tile-1 { transform: translate(1px, 1.5px); }
-a.admin-link:hover .admin-tile-2 { transform: translate(-1px, -1px); }
-a.admin-link:hover .admin-tile-3 { transform: translate(-1.5px, 1px); }
-a.admin-link:hover .admin-tile-4 { transform: translate(1.5px, -1px); }
+a.admin-link:hover .admin-tile-1 { transform: rotate(8deg); }
+a.admin-link:hover .admin-tile-2 { transform: rotate(-10deg); }
+a.admin-link:hover .admin-tile-3 { transform: rotate(-8deg); }
+a.admin-link:hover .admin-tile-4 { transform: rotate(10deg); }
 
 @media (prefers-reduced-motion: no-preference) {
   .admin-tile {
@@ -76,8 +77,8 @@ a.admin-link:hover .admin-tile-4 { transform: translate(1.5px, -1px); }
   .admin-tile-3 { animation-delay: 120ms; }
   .admin-tile-4 { animation-delay: 180ms; }
   @keyframes tile-in {
-    from { opacity: 0; transform: translateY(4px) scale(0.85); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from { opacity: 0; transform: rotate(-12deg); }
+    to { opacity: 1; transform: rotate(0deg); }
   }
 }
 
