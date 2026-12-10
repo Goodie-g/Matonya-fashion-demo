@@ -10,7 +10,7 @@ import { INVENTORY_REASONS } from '../../lib/constants'
 import { formatDateTime } from '../../lib/format'
 
 const adjustSchema = z.object({
-  change: z.coerce.number().int().refine(v => v !== 0, 'Enter a non-zero change'),
+  change: z.coerce.number().int().refine(v => v !== 0, 'Enter how many to add (+) or remove (−) — 0 changes nothing'),
   reason: z.enum(INVENTORY_REASONS),
   note: z.string().optional(),
 })
@@ -123,6 +123,7 @@ function AdjustModal({ variant, onClose }) {
   const adjust = useAdjustInventory()
   const { register, handleSubmit, watch, formState: { errors } } = useForm({
     resolver: zodResolver(adjustSchema),
+    mode: 'onChange', // validate as the admin types, not only on submit
     defaultValues: { change: 10, reason: 'restock', note: '' },
   })
   const change = Number(watch('change')) || 0
@@ -176,7 +177,11 @@ function AdjustModal({ variant, onClose }) {
         </div>
 
         {projected < 0 && (
-          <p className="text-xs text-sale">Stock cannot go below zero (projected: {projected}).</p>
+          <p className="text-xs text-sale">
+            That would take stock to {projected} — only {variant.stock_quantity}{' '}
+            {variant.stock_quantity === 1 ? 'is' : 'are'} in stock, so you can
+            remove at most {variant.stock_quantity}.
+          </p>
         )}
         {adjust.isError && (
           <p className="text-xs text-sale">{adjust.error?.message}</p>
